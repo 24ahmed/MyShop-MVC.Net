@@ -1,0 +1,44 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewBag.CardTitle = "ProductVm management";
+    ViewBag.PageTitle = "Create ProductVm";
+}
+@model ProductVm
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="form-group">
+        <label asp-for="product.Name" class="control-label"></label>
+        <input asp-for="product.Name" class="form-control" />
+        <span asp-validation-for="product.Name" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="product.Description" class="control-label"></label>
+        <textarea id="mytextarea" asp-for="product.Description" class="form-control"></textarea>
+        <span asp-validation-for="product.Description" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="product.price" class="control-label"></label>
+        <input asp-for="product.price" class="form-control" />
+        <span asp-validation-for="product.price" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="product.ImgUrl" class="control-label"></label>
+        <input type="file" name="file" id="imgfile" class="form-control" onchange="fillimg(event);" />
+    </div>
+    <div class="form-group">
+        <label asp-for="product.CategoryId" class="control-label"></label>
+        <select asp-for="product.CategoryId" class="form-control" asp-items="Model.CategoryList">
+            <option disabled selected>-- Select Category --</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <input type="submit" value="Create" class="btn btn-primary" />
+        <a href="/Admin/Product/Index" class="btn btn-warning">Back To Index</a>
+    </div>
+</form>
+
+@section scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

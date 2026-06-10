@@ -1,0 +1,33 @@
+﻿
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewBag.CardTitle = "Delete management";
+    ViewBag.PageTitle = "Delete Category";
+}
+@model Category
+<div class="container w-50">
+    <h1>Delete Product</h1>
+    <form action="/Category/Delete" method="post">
+        <input hidden asp-for="Id" />
+        <div class="mt-4">
+            <label asp-for="Name" class="mb-2"></label>
+            <input asp-for="Name" disabled class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="mt-4">
+            <label asp-for="Description" class="mb-2"></label>
+            <input asp-for="Description" disabled class="form-control" />
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+        <div class="mt-2">
+            <button type="submit" class="btn btn-danger text-black">Delete</button>
+            <a href="/Category/Index" class="btn btn-primary">BackToList</a>
+        </div>
+
+    </form>
+</div>
+@section scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

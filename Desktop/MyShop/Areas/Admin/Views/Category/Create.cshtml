@@ -1,0 +1,31 @@
+﻿
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewBag.CardTitle = "Category management";
+    ViewBag.PageTitle = "Create Category";
+}
+@model Category
+<form method="post" asp-action="Create">
+    <div class="mb-3">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Description"></label>
+        <input asp-for="Description" class="form-control" />
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+    <div class="mb-3 d-flex">
+        <button type="submit" class="mx-1 btn btn-primary hover-bg-green">Create</button>
+        <a asp-action="Index" asp-controller="Category" class="btn btn-warning">Back To Index</a>
+
+    </div>
+
+</form>
+
+@section scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
